@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operació Giroi Verd — Escape Room Educatiu (6è Primària)</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- PANTALLA D'INICI -->
+  <section id="screen-start" class="screen active">
+    <div class="card hero-card">
+      <div class="badge-row">
+        <span class="badge badge-school">Escola Giroi</span>
+        <span class="badge badge-grade">6è de Primària · Currículum Catalunya</span>
+      </div>
+
+      <div class="hero-illustration" aria-hidden="true">
+        <svg viewBox="0 0 360 150" class="svg-hero">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0f2b3c" />
+              <stop offset="100%" stop-color="#194a5a" />
+            </linearGradient>
+            <linearGradient id="toxicGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#a3e635" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#eab308" stop-opacity="0.5" />
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="360" height="150" rx="16" fill="url(#skyGrad)" />
+          <!-- Núvol tòxic -->
+          <path d="M40,42 Q60,20 90,32 Q115,15 145,32 Q170,22 185,42 Q195,58 170,62 L55,62 Q30,58 40,42 Z" fill="url(#toxicGrad)" />
+          <circle cx="85" cy="44" r="4" fill="#ecfccb" opacity="0.8" />
+          <circle cx="128" cy="39" r="3" fill="#ecfccb" opacity="0.8" />
+          <!-- Edifici Escola Giroi -->
+          <rect x="75" y="72" width="210" height="62" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+          <rect x="155" y="54" width="50" height="18" rx="3" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+          <text x="180" y="66" text-anchor="middle" fill="#38bdf8" font-size="8" font-weight="bold" font-family="sans-serif">GIROI</text>
+          <!-- Finestres -->
+          <rect x="92" y="84" width="20" height="16" rx="2" fill="#38bdf8" opacity="0.75" />
+          <rect x="122" y="84" width="20" height="16" rx="2" fill="#fbbf24" opacity="0.85" />
+          <rect x="218" y="84" width="20" height="16" rx="2" fill="#38bdf8" opacity="0.75" />
+          <rect x="248" y="84" width="20" height="16" rx="2" fill="#4ade80" opacity="0.8" />
+          <!-- Porta -->
+          <rect x="166" y="102" width="28" height="32" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+          <!-- Arbres i hort -->
+          <circle cx="42" cy="110" r="18" fill="#15803d" />
+          <rect x="39" y="124" width="6" height="14" fill="#78350f" />
+          <circle cx="318" cy="108" r="20" fill="#166534" />
+          <rect x="315" y="124" width="6" height="14" fill="#78350f" />
+          <rect x="0" y="134" width="360" height="16" fill="#064e3b" />
+        </svg>
+      </div>
+
+      <h1>Operació Giroi Verd</h1>
+      <p class="subtitle">Alerta Mediambiental a l'Escola Giroi!</p>
+
+      <div class="story-box">
+        <p>
+          <strong>Missatge urgent de direcció:</strong> Una avaria al sistema de ventilació i reciclatge de <strong>l'aula Faig</strong> ha alliberat un núvol de microplàstics i gasos contaminants que s'està escampant per totes les aules de l'<strong>Escola Giroi</strong>.
+        </p>
+        <p>
+          Com a membres de la <strong>Brigada Eco-Giroi de 6è</strong>, heu de recórrer 6 espais de l'escola, resoldre reptes de <strong>Matemàtiques</strong>, <strong>Llengua Catalana</strong> i <strong>Lògica</strong>, i aconseguir els <strong>6 fragments del Codi Mestre</strong> per activar el Purificador Central abans que totes les aules quedin contaminades.
+        </p>
+      </div>
+
+      <form id="start-form" class="start-form">
+        <div class="form-group">
+          <label for="team-name">Nom de l'equip o de l'alumne/a:</label>
+          <input
+            type="text"
+            id="team-name"
+            name="teamName"
+            placeholder="Ex: Els Guardians del Pati / Maria i Pau"
+            maxlength="45"
+            required
+          />
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="timer-enabled" checked />
+            <span>Activar compte enrere de 45 minuts (Mode Missió)</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="intro-enabled" checked />
+            <span>Reproduir vídeo introductori en iniciar la missió</span>
+          </label>
+        </div>
+
+        <div class="start-actions">
+          <button type="submit" class="btn btn-primary btn-lg">
+            Iniciar Missió de Rescat
+          </button>
+          <button type="button" id="btn-watch-intro" class="btn btn-secondary">
+            🎬 Veure Vídeo Introductori
+          </button>
+          <button type="button" id="btn-teacher-mode" class="btn btn-ghost">
+            Guia Docent
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- PANTALLA DE VÍDEO INTRODUCTORI -->
+  <section id="screen-intro" class="screen">
+    <div class="card intro-video-card">
+      <div class="intro-header">
+        <div>
+          <span class="badge badge-school">Escola Giroi · Transmissió d'Emergència</span>
+          <h2>Operació Giroi Verd — Introducció</h2>
+        </div>
+        <span id="intro-time-label" class="intro-time-label">00:00 / 00:24</span>
+      </div>
+
+      <div class="video-frame">
+        <canvas id="intro-canvas" width="960" height="540"></canvas>
+      </div>
+
+      <div class="intro-controls">
+        <div class="intro-controls-left">
+          <button type="button" id="btn-intro-play" class="btn btn-secondary">⏸ Pausar</button>
+          <button type="button" id="btn-intro-restart" class="btn btn-ghost">↺ Tornar a començar</button>
+          <button type="button" id="btn-intro-download" class="btn btn-ghost">⬇ Descarregar Vídeo (.webm)</button>
+        </div>
+        <button type="button" id="btn-intro-skip" class="btn btn-primary">
+          Començar la Missió →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA PRINCIPAL DEL JOC -->
+  <section id="screen-game" class="screen">
+    <header class="hud">
+      <div class="hud-left">
+        <div class="hud-title">
+          <span class="dot-live" aria-hidden="true"></span>
+          <strong>Operació Giroi Verd</strong>
+        </div>
+        <span id="hud-team" class="hud-team">Equip: —</span>
+      </div>
+
+      <div class="hud-center">
+        <div class="pollution-meter" title="Nivell de contaminació a l'Escola Giroi">
+          <div class="meter-label">
+            <span>Contaminació ambiental</span>
+            <strong id="pollution-pct">100%</strong>
+          </div>
+          <div class="meter-track">
+            <div id="pollution-bar" class="meter-fill" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div id="timer-box" class="timer-box" aria-live="polite">
+          <span class="timer-icon" aria-hidden="true">⏱</span>
+          <span id="timer-display">45:00</span>
+        </div>
+        <button type="button" id="btn-sound" class="btn-icon" title="Activar/Desactivar so" aria-label="Activar o desactivar so">
+          🔊
+        </button>
+        <button type="button" id="btn-home" class="btn-icon" title="Tornar a l'inici" aria-label="Tornar a l'inici">
+          🏠
+        </button>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <!-- BARRA LATERAL: MAPA DE L'ESCOLA I INVENTARI DE CLAUS -->
+      <aside class="sidebar">
+        <div class="card sidebar-card">
+          <h2>Mapa de l'Escola Giroi</h2>
+          <p class="sidebar-hint">Supera cada sala per desbloquejar la següent i reduir la contaminació.</p>
+          <nav id="room-map" class="room-map" aria-label="Sales de l'Escape Room"></nav>
+        </div>
+
+        <div class="card sidebar-card">
+          <h2>Claus del Purificador</h2>
+          <p class="sidebar-hint">Recull els 6 fragments del Codi Mestre:</p>
+          <div id="keys-inventory" class="keys-inventory"></div>
+        </div>
+      </aside>
+
+      <!-- ÀREA CENTRAL DEL REPTE -->
+      <section class="stage">
+        <div id="challenge-card" class="card challenge-card">
+          <div class="challenge-header">
+            <div class="challenge-meta">
+              <span id="room-badge" class="badge">Sala 1</span>
+              <span id="subject-badge" class="badge badge-subject">Matemàtiques</span>
+            </div>
+            <span id="curriculum-tag" class="curriculum-tag">Competència curricular</span>
+          </div>
+
+          <h2 id="room-title" class="room-title">Títol de la Sala</h2>
+
+          <div id="room-illustration" class="room-illustration"></div>
+
+          <div id="room-narrative" class="room-narrative"></div>
+
+          <form id="challenge-form" class="challenge-form" novalidate>
+            <div id="challenge-body" class="challenge-body"></div>
+
+            <div id="feedback-box" class="feedback-box hidden" role="status" aria-live="polite"></div>
+
+            <div class="challenge-actions">
+              <button type="submit" id="btn-validate" class="btn btn-primary">
+                Comprovar solució
+              </button>
+              <button type="button" id="btn-hint" class="btn btn-secondary">
+                Demana una pista (<span id="hints-left">2</span>)
+              </button>
+              <button type="button" id="btn-next-room" class="btn btn-success hidden">
+                Anar a la següent sala →
+              </button>
+            </div>
+          </form>
+
+          <div id="hints-container" class="hints-container hidden"></div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- PANTALLA DE VICTÒRIA -->
+  <section id="screen-victory" class="screen">
+    <div class="card victory-card">
+      <div class="victory-icon" aria-hidden="true">🌿🏆</div>
+      <span class="badge badge-success">Missió Completada · Escola Giroi Salva!</span>
+      <h1>Purificador Central Activat!</h1>
+      <p class="victory-lead">
+        Enhorabona, <strong id="victory-team">Brigada Eco-Giroi</strong>! Heu eliminat el 100% de la contaminació i heu protegit l'aula Faig i totes les aules de l'Escola Giroi.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Temps emprat</span>
+          <strong id="stat-time" class="stat-value">00:00</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Sales superades</span>
+          <strong id="stat-rooms" class="stat-value">6 / 6</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Intents totals</span>
+          <strong id="stat-attempts" class="stat-value">6</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Pistes utilitzades</span>
+          <strong id="stat-hints" class="stat-value">0</strong>
+        </div>
+      </div>
+
+      <div class="diploma-preview" id="diploma-box">
+        <div class="diploma-border">
+          <p class="diploma-header">ESCOLA GIROI · CERTIFICAT DE SOSTENIBILITAT</p>
+          <h3>Diploma de Guardianes i Guardians Eco-Giroi</h3>
+          <p>Es certifica que l'equip <strong id="diploma-name">—</strong> ha superat amb èxit tots els reptes de Matemàtiques, Llengua Catalana i Lògica de 6è de Primària a l'Escape Room <em>Operació Giroi Verd</em>.</p>
+          <p class="diploma-date" id="diploma-date"></p>
+        </div>
+      </div>
+
+      <div class="victory-actions">
+        <button type="button" id="btn-print-diploma" class="btn btn-primary">
+          Imprimir / Guardar Diploma
+        </button>
+        <button type="button" id="btn-play-again" class="btn btn-secondary">
+          Tornar a jugar
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL GUIA DOCENT -->
+  <div id="teacher-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="teacher-modal-title">
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h2 id="teacher-modal-title">Guia Docent i Solucionari (6è Primària)</h2>
+        <button type="button" id="btn-close-modal" class="btn-icon" aria-label="Tancar">✕</button>
+      </div>
+      <div id="teacher-modal-body" class="modal-body">
+        <p>Aquest espai permet al professorat consultar l'alineació curricular (Decret 175/2022) i les solucions de validació automàtica.</p>
+        <div id="teacher-pin-gate" class="pin-gate">
+          <label for="teacher-pin">Introdueix la clau docent:</label>
+          <div class="pin-row">
+            <input type="text" id="teacher-pin" placeholder="Clau docent" />
+            <button type="button" id="btn-unlock-teacher" class="btn btn-primary">Desbloquejar</button>
+          </div>
+          <p id="teacher-pin-error" class="error-text hidden">Clau incorrecta.</p>
+        </div>
+        <div id="teacher-solutions" class="teacher-solutions hidden">
+          <div id="teacher-solutions-list"></div>
+          <div class="teacher-actions">
+            <button type="button" id="btn-teacher-pdf" class="btn btn-primary">
+              ⬇ Descarregar / Imprimir PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/intro-video.js"></script>
+  <script src="js/challenges.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
